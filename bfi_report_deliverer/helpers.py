@@ -97,8 +97,7 @@ def parse_films(
                 str, row[constants.ReportColumnIndex.TITLE.value]),
             origin_country=cast(
                 str, row[constants.ReportColumnIndex.ORIGIN_COUNTRY.value]),
-            weekend_gross=cast(
-                int, row[constants.ReportColumnIndex.WEEKEND_GROSS.value]),
+            weekend_gross=row[constants.ReportColumnIndex.WEEKEND_GROSS.value],
             distributor=cast(
                 str, row[constants.ReportColumnIndex.DISTRIBUTOR.value]),
             weekly_change=cast(
@@ -107,10 +106,8 @@ def parse_films(
                 int, row[constants.ReportColumnIndex.WEEKS_ON_RELEASE.value]),
             cinema_number=cast(
                 int, row[constants.ReportColumnIndex.CINEMA_NUMBER.value]),
-            site_average=cast(
-                int, row[constants.ReportColumnIndex.SITE_AVERAGE.value]),
-            total_gross=cast(
-                int, row[constants.ReportColumnIndex.TOTAL_GROSS.value]),
+            site_average=row[constants.ReportColumnIndex.SITE_AVERAGE.value],
+            total_gross=row[constants.ReportColumnIndex.TOTAL_GROSS.value],
         )
 
         film.set_film_data()
@@ -261,3 +258,10 @@ def convert_to_xlsx(file_path: str):
         file_name=file_path,
         dest_file_name=constants.FILE_DOWNLOAD_LOCATION
     )
+
+
+def safe_int(value) -> int:
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return 0

@@ -22,24 +22,26 @@ class Film:
         rank: int,
         title: str,
         origin_country: str,
-        weekend_gross: int,
+        weekend_gross,
         distributor: str,
         weekly_change: Union[float, str],
         weeks_on_release: int,
         cinema_number: int,
-        site_average: int,
-        total_gross: int,
+        site_average,
+        total_gross,
     ):
         self.rank: int = rank
         self.title: str = title
         self.origin_country: str = origin_country
-        self.weekend_gross: str = "{:,}".format(weekend_gross)
+        self.weekend_gross: str = "{:,}".format(
+            helpers.safe_int(weekend_gross)
+        )
         self.distributor: str = distributor
         self.set_weekly_change(weekly_change)
         self.weeks_on_release: int = weeks_on_release
         self.cinema_number: int = cinema_number
-        self.site_average: str = "{:,}".format(site_average)
-        self.total_gross: str = "{:,}".format(total_gross)
+        self.site_average: str = "{:,}".format(helpers.safe_int(site_average))
+        self.total_gross: str = "{:,}".format(helpers.safe_int(total_gross))
 
     def set_weekly_change(self, weekly_change: Union[float, str]):
         if type(weekly_change) is float:
