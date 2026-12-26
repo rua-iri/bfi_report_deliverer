@@ -18,9 +18,11 @@ helpers.initialise_logs(file_name=LOGGING_FILE)
 logger = logging.getLogger(__name__)
 logging.basicConfig(
     level=logging.INFO,
-    filename=LOGGING_FILE,
-    filemode="a",
     format=constants.LOGGING_FORMAT,
+    handlers=[
+        logging.FileHandler(LOGGING_FILE, mode="a"),
+        logging.StreamHandler()
+    ]
 )
 
 IS_PROD = environ.get("ENV") == "production"
