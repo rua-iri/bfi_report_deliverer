@@ -222,8 +222,6 @@ def is_file_new(file_hash: str) -> bool:
     cursor = con.cursor()
     result = cursor.execute(SELECT_FILES_QUERY,
                             (file_hash,)).fetchall()
-    print(result)
-    print(not result)
 
     timestamp = int(unix_timestamp())
 
